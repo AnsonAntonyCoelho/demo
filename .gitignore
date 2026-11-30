@@ -1,0 +1,12 @@
+web/node_modules/
+web/dist/
+api/target/
+api/data/
+.env
+.env.*
+
+keys.env
+data/
+*.db
+*.jar
+target/

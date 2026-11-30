@@ -1,0 +1,9 @@
+{
+  "name": "laptop-finder-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build", "start": "node server.mjs" },
+  "devDependencies": { "vite": "^7.3.1", "tailwindcss": "^4.1.18", "@tailwindcss/vite": "^4.1.18" }
+}

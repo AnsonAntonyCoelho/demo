@@ -1,0 +1,52 @@
+.brand-listings {
+  margin-top: 1rem;
+}
+
+.brand-listings h1 {
+  font-size: clamp(1.5rem, 4vw, 2.2rem);
+  font-weight: 800;
+}
+
+.brand-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  gap: 1rem;
+}
+
+.brand-cards:not(:empty) {
+  margin-block: 1rem;
+}
+
+.brand-card {
+  display: grid;
+  align-content: start;
+  gap: .65rem;
+  min-width: 0;
+  padding: 1rem;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid #dcdae0;
+  border-radius: 1rem;
+}
+
+.brand-card:hover,
+.brand-card:focus-visible {
+  border-color: var(--violet);
+}
+
+.brand-card img {
+  width: 100%;
+  height: 10rem;
+  object-fit: contain;
+}
+
+.brand-card h2 {
+  font-size: 1rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.brand-rating {
+  color: #4c385e;
+  font-size: .875rem;
+}

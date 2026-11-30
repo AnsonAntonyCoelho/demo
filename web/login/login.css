@@ -1,0 +1,172 @@
+body[data-page=login] {
+  --ink: #fff5f9;
+  --muted: #e3d5ea;
+  --line: #e6c5ff58;
+  --field: #ffffff0d;
+  --accent: #f3a5ec;
+  color: var(--ink);
+  background: #191936;
+  color-scheme: dark;
+}
+.desert-scene, .desert-landscape, .desert-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+.desert-scene { isolation: isolate; overflow: hidden; }
+.desert-landscape {
+  background: url("/images/login-desert.jpg") center 58% / cover no-repeat,
+    linear-gradient(to bottom, #7293a5 0%, #b7c6ca 43%, #c99064 45%, #a46f4d 100%);
+  transition: filter .7s ease;
+}
+[data-sky=day] .desert-landscape {  filter: brightness(1.24) saturate(.82); }
+[data-sky=dawn] .desert-landscape { filter: brightness(.84) saturate(.94); }
+[data-sky=dusk] .desert-landscape { filter: brightness(.66) saturate(1.23); }
+[data-sky=night] .desert-landscape { filter: brightness(.43) saturate(.69); }
+.desert-scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #09163eaf, #251b5570 59%, #180f3e9e);
+  transition: opacity .7s ease;
+}
+[data-sky=day] .desert-scene::after { opacity: 0; }
+[data-sky=dawn] .desert-scene::after {
+  background: linear-gradient(160deg, #5a4b8940, #fca77238 48%, #b24a5230);
+}
+[data-sky=dusk] .desert-scene::after {
+  background: linear-gradient(142deg, #db6e6355, #71387d56 38%, #14276899);
+}
+.desert-sun {
+  position: absolute;
+  top: var(--sun-y, 20%);
+  left: var(--sun-x, 15%);
+  width: clamp(3rem, 8vw, 7rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  z-index: 1;
+  background: radial-gradient(circle at 30% 30%, #fff5cc, #ffd487);
+  box-shadow: 0 0 3rem #ffb36c88;
+  transition: opacity .7s ease;
+}
+[data-sky=night] .desert-sun { opacity: 0; }
+[data-sky=dusk] .desert-sun { background: #ffc689; }
+
+.desert-stars {
+  background: radial-gradient(circle at 12% 13%, #e6e5f8 1px, transparent 1.6px),
+    radial-gradient(circle at 27% 15%, #e6e5f8 1px, transparent 1.6px),
+    radial-gradient(circle at 38% 23%, #e6e5f8 .8px, transparent 1.5px),
+    radial-gradient(circle at 53% 10%, #e6e5f8 .7px, transparent 1.5px),
+    radial-gradient(circle at 68% 17%, #e6e5f8 1px, transparent 1.8px),
+    radial-gradient(circle at 75% 8%, #e6e5f8 .8px, transparent 1.5px),
+    radial-gradient(circle at 89% 26%, #e6e5f8 1px, transparent 1.8px),
+    radial-gradient(circle at 93% 11%, #e6e5f8 .8px, transparent 1.5px);
+  opacity: .7;
+  transition: opacity .7s ease;
+  z-index: 1;
+}
+.desert-moon {
+  position: absolute;
+  top: 10%;
+  right: clamp(1.4rem, 13vw, 14rem);
+  width: clamp(2rem, 4.75vw, 4rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  z-index: 1;
+  --moon-light: #f8e5c7;
+  --moon-shade: #172036;
+  background: radial-gradient(circle at 34% 30%, #ffefcf, var(--moon-light) 72%, #dcc4aa);
+  box-shadow: 0 0 1.5rem #f1d6ad30;
+  transition: opacity .7s ease;
+}
+[data-sky=day] :is(.desert-moon, .desert-stars),
+[data-sky=dawn] :is(.desert-moon, .desert-stars) { opacity: 0; }
+[data-sky=dusk] .desert-stars { opacity: .3; }
+[data-sky=dusk] .desert-moon { opacity: .35; }
+.desert-moon i, .desert-moon b { position: absolute; inset-block: 0; background: var(--moon-shade); }
+.desert-moon i { left: 0; width: 50%; }
+[data-waning=true] .desert-moon i { inset-inline: auto 0; }
+.desert-moon b { left: 50%; transform: translateX(-50%); width: var(--phase-width, 30%); border-radius: 50%; background: var(--moon-light); }
+[data-moon-shadow=true] .desert-moon b { background: var(--moon-shade); }
+
+.login-shell {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding: clamp(1rem, 5vw, 4rem);
+}
+.login-card {
+  width: min(100%, 29rem);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid #efb4ff80;
+  border-radius: 2rem;
+  background: linear-gradient(150deg, #282044e8, #181a46df 57%, #35213be8);
+  box-shadow: 0 1.8rem 5rem #140e326b, 0 0 2.5rem #c483e642, inset 0 0 1.4rem #f988e51a;
+  backdrop-filter: blur(16px);
+}
+.login-form-panel { position: relative; z-index: 2; padding: clamp(1.55rem, 5vw, 2.75rem); }
+.login-mark { display: block; width: 5rem; height: 5rem; margin: 0 auto; }
+.login-meta { display: flex; justify-content: center; gap: .6rem; color: var(--muted); font-size: .76rem; font-variant-numeric: tabular-nums; margin-bottom: .75rem; }
+.login-meta time::before { content: "·"; margin-inline-end: .6rem; }
+.login-brand { font-weight: 750; }
+.login-leaves { position: absolute; inset: 0; z-index: 1; overflow: hidden; pointer-events: none; }
+.login-leaves span {
+  position: absolute; top: -8%; left: var(--leaf-x); width: var(--leaf-size); aspect-ratio: 1.55;
+  background: var(--leaf-color); opacity: .76;
+  clip-path: polygon(2% 46%, 17% 42%, 10% 21%, 33% 28%, 33% 7%, 54% 22%, 66% 9%, 77% 27%, 100% 36%, 85% 51%, 91% 68%, 70% 66%, 65% 89%, 46% 75%, 25% 79%, 27% 58%);
+  transform-origin: 40% 60%;
+  animation: leaf-fall var(--leaf-time) linear var(--leaf-delay) infinite;
+}
+.login-leaves span::after { content: ""; position: absolute; top: 45%; left: 8%; right: 8%; height: 1px; background: #592e2496; transform: rotate(18deg); }
+@keyframes leaf-fall {
+  0% { top: -8%; transform: translateX(0) rotate(-18deg); opacity: 0; }
+  12% { opacity: .82; }
+  55% { transform: translateX(var(--leaf-drift)) rotate(166deg); }
+  100% { top: 104%; transform: translateX(calc(var(--leaf-drift) * .5)) rotate(330deg); opacity: .2; }
+}
+
+.login-form-panel h1 {
+  color: var(--ink);
+  font-size: clamp(1.9rem, 4vw, 2.45rem);
+  line-height: 1.12;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -.025em;
+  margin-bottom: 1.55rem;
+  overflow-wrap: anywhere;
+}
+.login-form-panel form { gap: .85rem; }
+.login-form-panel label { display: block; color: var(--ink); font-size: .85rem; font-weight: 650; }
+.login-form-panel label .control, .login-field .control {
+  min-height: 3rem; margin-top: .35rem; color: var(--ink); background: var(--field); border-color: var(--line); border-radius: .9rem;
+}
+.login-form-panel .control { width: 100%; min-height: 2.75rem; color: var(--ink); background: transparent; border-color: var(--line); }
+.login-form-panel button.control:hover { background: var(--line); }
+.login-form-panel button[type=submit] { background: linear-gradient(110deg, #dc78cb, #a266eb 52%, #5875ef); color: #17122b; font-weight: 800; border-color: transparent; border-radius: .9rem; min-height: 3.05rem; }
+.login-form-panel button[type=submit]:hover { filter: brightness(1.13); }
+.login-form-panel button:disabled { opacity: .65; }
+.login-form-panel .result-note { color: var(--muted); font-size: .85rem; min-height: 0; }
+.login-form-panel .result-note:empty { margin-block: -.42rem; }
+.login-card :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; box-shadow: none; }
+.login-field { position: relative; min-width: 0; }
+.password-field input { padding-right: 4.5rem; }
+.password-toggle { position: absolute; right: .55rem; bottom: .26rem; min-height: 2.4rem; padding-inline: .55rem; color: var(--accent); font-size: .82rem; font-weight: 750; }
+.login-recovery { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem .65rem; }
+.login-text-button { color: var(--accent); font-weight: 700; font-size: .8rem; min-height: 2rem; }
+.login-text-button:hover { text-decoration: underline; }
+.login-switch { text-align: center; color: var(--muted); font-size: .85rem; margin-top: .3rem; }
+.login-switch button { margin-left: .25rem; }
+@media (max-width: 650px) {
+  .login-card { border-radius: 1.15rem; }
+  .login-meta { margin-bottom: .6rem; }
+  .login-form-panel h1 { margin-bottom: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .login-leaves span { animation: none; display: none; }
+  .desert-landscape, .desert-stars, .desert-moon, .desert-sun, .desert-scene::after { transition: none; }
+}

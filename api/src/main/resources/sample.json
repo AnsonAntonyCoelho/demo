@@ -1,0 +1,245 @@
+[
+  {
+    "id": "SAMPLE-1",
+    "name": "ASUS TUF Gaming F15",
+    "brand": "ASUS",
+    "price": "₹69,990",
+    "original": "₹84,990",
+    "rating": "4.6",
+    "reviews": 12000,
+    "image": "/images/asus.jpg",
+    "description": "ASUS · gaming",
+    "category": "laptops",
+    "specs": {
+      "Processor": "Intel Core i5-12500H",
+      "RAM": "16 GB",
+      "Storage": "512 GB",
+      "Graphics": "GeForce RTX 3050",
+      "Display": "15.6-inch FHD"
+    },
+    "referencePrices": [
+      67190,
+      72090,
+      75589
+    ]
+  },
+  {
+    "id": "SAMPLE-2",
+    "name": "ROG Strix G16",
+    "brand": "ASUS",
+    "price": "₹1,09,990",
+    "original": "₹1,29,990",
+    "rating": "4.7",
+    "reviews": 8000,
+    "image": "/images/rog.jpg",
+    "description": "ASUS · gaming · rtx 4060",
+    "category": "laptops",
+    "specs": {
+      "Processor": "Intel Core i7-13650HX",
+      "RAM": "16 GB",
+      "Storage": "1024 GB",
+      "Graphics": "GeForce RTX 4060",
+      "Display": "16-inch FHD+"
+    },
+    "referencePrices": [
+      105590,
+      113290,
+      118789
+    ]
+  },
+  {
+    "id": "SAMPLE-3",
+    "name": "Lenovo IdeaPad Slim 5",
+    "brand": "Lenovo",
+    "price": "₹54,990",
+    "original": "₹64,990",
+    "rating": "4.5",
+    "reviews": 6000,
+    "image": "/images/lenovo.jpg",
+    "description": "Lenovo · thin · business",
+    "category": "laptops",
+    "specs": {
+      "Processor": "AMD Ryzen 5 7530U",
+      "RAM": "16 GB",
+      "Storage": "512 GB",
+      "Graphics": "Integrated Radeon",
+      "Display": "14-inch WUXGA"
+    },
+    "referencePrices": [
+      52790,
+      56640,
+      59389
+    ]
+  },
+  {
+    "id": "SAMPLE-4",
+    "name": "MacBook Air M2",
+    "brand": "Apple",
+    "price": "₹89,990",
+    "original": "₹99,900",
+    "rating": "4.8",
+    "reviews": 20000,
+    "image": "/images/generic.jpg",
+    "description": "Apple · thin · business",
+    "category": "laptops",
+    "specs": {
+      "Processor": "Apple M2",
+      "RAM": "8 GB",
+      "Storage": "256 GB",
+      "Graphics": "Apple 8-core GPU",
+      "Display": "13.6-inch Liquid Retina"
+    },
+    "referencePrices": [
+      86390,
+      92690,
+      97189
+    ]
+  },
+  {
+    "id": "SAMPLE-5",
+    "name": "Dell Inspiron 15",
+    "brand": "Dell",
+    "price": "₹62,990",
+    "original": "₹74,990",
+    "rating": "4.3",
+    "reviews": 9000,
+    "image": "/images/dell.jpg",
+    "description": "Dell · business",
+    "category": "laptops",
+    "specs": {
+      "Processor": "Intel Core i5-1335U",
+      "RAM": "8 GB",
+      "Storage": "512 GB",
+      "Graphics": "Integrated Intel graphics",
+      "Display": "15.6-inch FHD"
+    },
+    "referencePrices": [
+      60470,
+      64880,
+      68029
+    ]
+  },
+  {
+    "id": "SAMPLE-6",
+    "name": "HP Pavilion 15",
+    "brand": "HP",
+    "price": "₹58,990",
+    "original": "₹69,990",
+    "rating": "4.4",
+    "reviews": 7000,
+    "image": "/images/hp.jpg",
+    "description": "HP · thin · business",
+    "category": "laptops",
+    "specs": {
+      "Processor": "Intel Core i5-1335U",
+      "RAM": "16 GB",
+      "Storage": "512 GB",
+      "Graphics": "Integrated Intel graphics",
+      "Display": "15.6-inch FHD"
+    },
+    "referencePrices": [
+      56630,
+      60760,
+      63709
+    ]
+  },
+  {
+    "id": "SAMPLE-7",
+    "name": "Acer Nitro V 15",
+    "brand": "Acer",
+    "price": "₹67,990",
+    "original": "₹82,990",
+    "rating": "4.4",
+    "reviews": 5000,
+    "image": "/images/generic.jpg",
+    "description": "Acer · gaming · rtx 4060",
+    "category": "laptops",
+    "specs": {
+      "Processor": "Intel Core i5-13420H",
+      "RAM": "16 GB",
+      "Storage": "512 GB",
+      "Graphics": "GeForce RTX 4060",
+      "Display": "15.6-inch FHD"
+    },
+    "referencePrices": [
+      65270,
+      70030,
+      73429
+    ]
+  },
+  {
+    "id": "SAMPLE-8",
+    "name": "Google Pixel 9",
+    "brand": "Google",
+    "price": "₹59,999",
+    "rating": "",
+    "image": "/images/phone.svg",
+    "description": "Illustrative smartphone configuration.",
+    "category": "phones",
+    "specs": {
+      "Processor": "Google Tensor G4",
+      "RAM": "12 GB",
+      "Storage": "128 GB",
+      "Graphics": "Integrated graphics",
+      "Display": "6.3-inch OLED",
+      "Battery": "4,700 mAh",
+      "Rear camera": "50 MP + 48 MP",
+      "Weight": "198 g"
+    },
+    "referencePrices": [
+      57599,
+      61799,
+      64799
+    ]
+  },
+  {
+    "id": "SAMPLE-9",
+    "name": "Apple iPhone 16",
+    "brand": "Apple",
+    "price": "₹64,999",
+    "rating": "",
+    "image": "/images/phone.svg",
+    "description": "Illustrative smartphone configuration.",
+    "category": "phones",
+    "specs": {
+      "Processor": "Apple A18",
+      "RAM": "8 GB",
+      "Storage": "128 GB",
+      "Graphics": "Apple 5-core GPU",
+      "Display": "6.1-inch OLED",
+      "Battery": "Up to 22 hours video playback",
+      "Rear camera": "48 MP + 12 MP",
+      "Weight": "170 g"
+    },
+    "referencePrices": [
+      62399,
+      66949,
+      70199
+    ]
+  },
+  {
+    "id": "SAMPLE-10",
+    "name": "Samsung Galaxy S24",
+    "brand": "Samsung",
+    "price": "₹54,999",
+    "rating": "",
+    "image": "/images/phone.svg",
+    "description": "Illustrative smartphone configuration.",
+    "category": "phones",
+    "specs": {
+      "Processor": "Qualcomm Snapdragon 8 Gen 3",
+      "RAM": "12 GB",
+      "Storage": "256 GB",
+      "Graphics": "Adreno 750",
+      "Display": "6.2-inch AMOLED",
+      "Battery": "4,000 mAh",
+      "Rear camera": "50 MP + 10 MP + 12 MP",
+      "Weight": "167 g"
+    },
+    "referencePrices": [
+      52799,
+      56649,
+      59399
+    ]
+  }
+]

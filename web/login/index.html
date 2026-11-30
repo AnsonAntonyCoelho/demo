@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo UI – Sign in</title>
+  <link rel="icon" type="image/png" href="/images/demo-ui-logo.png">
+  <meta name="description" content="Understand specs, compare listed prices and make a smarter laptop choice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/style.css" />
+  <link rel="stylesheet" href="/shared/tailwind.css" />
+  <link rel="stylesheet" href="/login/login.css" />
+</head>
+<body data-page="login" data-sky="night">
+  <div class="desert-scene" aria-hidden="true">
+    <div class="desert-landscape"></div>
+    <div class="desert-stars"></div>
+    <div class="desert-sun"></div>
+    <div class="desert-moon"><i></i><b></b></div>
+  </div>
+  <main class="login-shell">
+    <section class="login-card" aria-labelledby="accountPageTitle">
+      <div class="login-leaves" aria-hidden="true"></div>
+      <div class="login-form-panel">
+        <img class="login-mark" src="/images/demo-ui-logo.png" alt="" width="80" height="80">
+        <div class="login-meta"><span class="login-brand">Demo UI</span><time id="skyTime"></time></div>
+        <h1 id="accountPageTitle">Welcome back</h1>
+        <div id="accountPage"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/login/login-theme.js"></script>
+  <script type="module" src="/login/login-page.js"></script>
+</body>
+</html>

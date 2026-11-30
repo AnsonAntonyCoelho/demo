@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="referrer" content="no-referrer" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Demo UI – Find the Right Device for You</title>
+  <link rel="icon" type="image/png" href="/images/demo-ui-logo.png">
+  <meta name="description" content="Understand specs, compare listed prices and make a smarter laptop choice." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/shared/style.css" />
+  <link rel="stylesheet" href="/shared/tailwind.css" />
+</head>
+<body data-page="home">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-2.5A4.5 4.5 0 0 1 20 9c0 6-8 11-8 11Z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4Z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M7 18a5 5 0 0 1-.5-10 6 6 0 0 1 11 1.5A4 4 0 0 1 17 18"/><path d="M12 11v8M9 14l3-3 3 3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M4 7h16"/><path d="M6 7 3 14a3 3 0 0 0 6 0ZM18 7l-3 7a3 3 0 0 0 6 0Z"/></symbol>
+    <symbol id="i-bars" viewBox="0 0 24 24"><path d="M4 20v-5M10 20v-9M16 20v-6M3 20h18M14 6l4-3 3 2M21 5v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 5 3 8 7 10 4-2 7-5 7-10V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-laptop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="10" rx="1"/><path d="M2 19h20"/></symbol>
+    <symbol id="i-pad" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 0-7h10a4 4 0 0 1 0 7l-2 3-3-2-3 2Z"/><path d="M8 11h3M9.5 9.5v3"/><circle cx="15" cy="10" r=".6"/><circle cx="16.5" cy="12" r=".6"/></symbol>
+    <symbol id="i-feather" viewBox="0 0 24 24"><path d="M20 4c-8 0-13 5-13 11v3h3c6 0 10-5 10-14Z"/><path d="M4 21 14 11"/></symbol>
+    <symbol id="i-case" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M9 8V5h6v3M3 13h18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="laptop" viewBox="0 0 200 120">
+      <path d="M32 8h136a6 6 0 0 1 6 6v78H26V14a6 6 0 0 1 6-6Z" fill="#14121c"/>
+      <path d="M34 14h132v74H34Z" fill="url(#scr)"/>
+      <path d="M34 88 78 44l22 26 20-18 46 36Z" fill="#000" opacity=".55"/>
+      <circle cx="132" cy="38" r="9" fill="#fff" opacity=".35"/>
+      <path d="M8 96h184l-8 12a8 8 0 0 1-7 4H23a8 8 0 0 1-7-4Z" fill="#a9a9b4"/>
+      <path d="M82 96h36v3a3 3 0 0 1-3 3H85a3 3 0 0 1-3-3Z" fill="#6f6f7a"/>
+      <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--s1,#5a5a6a)"/><stop offset="1" stop-color="var(--s2,#1b1a24)"/></linearGradient>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="page">
+  <header class="bar nav">
+    <a class="logo" href="#top" aria-label="Demo UI home">
+      <img class="logo-image" src="/images/demo-ui-logo.png" alt="" width="44" height="44">
+      <span>Demo UI</span>
+    </a>
+    <nav class="links" aria-label="Main">
+      <a class="active" href="#top">Home</a>
+      <a href="/compare/" id="compareButton">Compare <span id="compareCount"></span></a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="navSearch" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
+      <button class="icon-btn" id="savedButton" aria-label="Saved devices"><svg class="ic"><use href="#i-heart"/></svg></button>
+      <button type="button" class="login" id="historyButton">History</button>
+      <button class="login" id="loginButton">Profile</button>
+    </div>
+  </header>
+
+  <main id="top" hidden>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">Shop smarter &bull; Pay fairer</p>
+        <h1>Find the Right <span class="grad">Device</span> for You</h1>
+        <p class="sub">Explore prices and understand specs.<br />Make a smarter choice.</p>
+        <form class="search" id="searchForm" role="search">
+          <svg class="ic"><use href="#i-search"/></svg>
+          <input id="searchInput" type="search" placeholder="Search by device name or brand…" autocomplete="off" maxlength="120" aria-label="Search by device name or brand" />
+          <button type="submit" class="control search-submit" aria-label="Run search">Search</button><span class="sep"></span>
+          <button type="button" class="icon-btn" id="cameraBtn" aria-label="Search by photo"><svg class="ic"><use href="#i-camera"/></svg></button>
+          <button type="button" class="icon-btn" id="uploadBtn" aria-label="Upload an image"><svg class="ic"><use href="#i-upload"/></svg></button>
+          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+        </form>
+        <div id="deviceCategories" class="device-categories" role="group" aria-label="Device category">
+          <button type="button" class="control" data-device-category="laptops">Laptops</button>
+          <button type="button" class="control" data-device-category="phones">Phones</button>
+          <button type="button" class="control" data-device-category="all">Show everything</button>
+        </div>
+        <div class="chips"><strong>Popular Searches:</strong>
+          <button class="chip" data-q="Gaming Laptop">Gaming Laptop</button>
+          <button class="chip" data-q="Thin & Light">Thin &amp; Light</button>
+          <button class="chip" data-q="Best Value">Best Value</button>
+          <button class="chip" data-q="RTX 4060">RTX 4060</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <svg class="big-laptop" viewBox="0 0 200 120"><use href="#laptop"/></svg>
+        <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+        <p class="tag">Smarter<br />choices.<br />Better tech.</p>
+      </div>
+    </section>
+
+    <section class="bar brands" aria-labelledby="brandHeading">
+      <h2 id="brandHeading">Search by Brand</h2>
+      <div class="brand-row">
+  <a href="/brandpage/?brand=ROG"><img src="/images/rog.jpg" alt="" /><span></span></a>
+  <a href="/brandpage/?brand=Dell"><img src="/images/dell.jpg" alt="" /><span></span></a>
+  <a href="/brandpage/?brand=HP"><img src="/images/hp.jpg" alt="" /><span></span></a>
+  <a href="/brandpage/?brand=Lenovo"><img src="/images/lenovo.jpg" alt="" /><span></span></a>
+  <a href="/brandpage/?brand=ASUS"><img src="/images/asus.jpg" alt="" /><span></span></a>
+  <a href="/brandpage/?brand=Apple"><img src="/images/apple.webp" alt="Apple" /><span></span></a>
+  <a href="/brandpage/?brand=MSI"><img src="/images/msi.png" alt="MSI" /><span></span></a>
+</div>
+      <button class="viewall" data-reset>View All <svg class="ic"><use href="#i-arrow"/></svg></button>
+    </section>
+
+    <div class="discovery">
+      <section class="panel" id="popular">
+        <div class="panel-head"><h2>Recommended listings</h2><button class="viewall dark" data-reset>View All <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+        <div class="release-filters" role="group" aria-label="Filter releases">
+          <button type="button" class="control" data-sort="deals">Best Deals</button>
+          <button type="button" class="control" data-sort="today">Today's Deals</button>
+          <button type="button" class="control" data-sort="bestsellers">Best Sellers</button>
+          <button type="button" class="control" data-sort="reviews">Most Reviewed</button>
+          <button type="button" class="control" data-sort="newest">Newest</button>
+        </div>
+        <div id="recent" class="flex flex-wrap gap-2 my-2" hidden></div>
+        <p class="status" id="status" aria-live="polite"></p>
+        <div class="cards" id="cards"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Best Sellers</h2><a class="viewall dark" href="/homepage/devices.html?category=laptops&amp;sort=bestsellers">View all</a></div>
+        <div id="bestSellers" class="cards"></div>
+      </section>
+      <section class="panel">
+        <div class="panel-head"><h2>Most Reviewed</h2><a class="viewall dark" href="/homepage/devices.html?category=laptops&amp;sort=reviews">View all</a></div>
+        <div id="mostReviewed" class="cards"></div>
+      </section>
+    </div>
+
+    <div>
+      <section class="panel" id="categories">
+        <h2>Explore by Category</h2>
+        <div class="cats">
+          <button data-cat="all"><svg class="ic xl"><use href="#i-laptop"/></svg><strong>Laptops</strong><small>(All Brands)</small></button>
+          <button data-cat="gaming"><svg class="ic xl"><use href="#i-pad"/></svg><strong>Gaming Laptops</strong><small>(High Performance)</small></button>
+          <button data-cat="thin"><svg class="ic xl"><use href="#i-feather"/></svg><strong>Thin &amp; Light</strong><small>(Portable)</small></button>
+          <button data-cat="business"><svg class="ic xl"><use href="#i-case"/></svg><strong>Business Laptops</strong><small>(Work Ready)</small></button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="bar foot" id="about">
+    <a class="logo" href="#top"><img class="logo-image" src="/images/demo-ui-logo.png" alt="" width="44" height="44"><span>Demo UI</span></a>
+    <span>Device research with Amazon India listings and AI explanations</span>
+    <div class="follow">
+      <span>Socials</span>
+      <a class="underline underline-offset-4" href="https://www.instagram.com/">Instagram</a>
+    </div>
+  </footer>
+</div>
+<dialog id="modal" class="modal" aria-labelledby="modalTitle">
+  <div class="flex items-start justify-between gap-4 mb-4">
+    <h2 id="modalTitle" class="text-xl font-bold"></h2>
+    <form method="dialog"><button class="control" aria-label="Close dialog">Close</button></form>
+  </div>
+  <div id="modalBody"></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+<script type="module" src="/shared/script.js"></script>
+</body>
+</html>

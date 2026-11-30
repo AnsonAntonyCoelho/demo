@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compare laptops | Demo UI</title>
+  <link rel="icon" type="image/png" href="/images/demo-ui-logo.png">
+  <link rel="stylesheet" href="/shared/style.css">
+  <link rel="stylesheet" href="/shared/tailwind.css">
+</head>
+<body data-page="compare">
+  <div class="page">
+    <header class="bar nav">
+      <a class="logo" href="/homepage/"><img class="logo-image" src="/images/demo-ui-logo.png" alt="" width="44" height="44"><span>Demo UI</span></a>
+      <nav class="links" aria-label="Main">
+        <a href="/homepage/">Home</a>
+        <a class="active" aria-current="page" href="/compare/" id="compareButton">Compare <span id="compareCount"></span></a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="login" id="savedButton">Saved devices</button>
+        <button type="button" class="login" id="historyButton">History</button>
+        <button type="button" class="login" id="loginButton">Profile</button>
+      </div>
+    </header>
+    <main id="top" hidden>
+      <section class="panel compare-page" aria-labelledby="compareHeading">
+        <h1 id="compareHeading">Compare laptops</h1>
+        <p>Search for a laptop or pick one you’ve saved on each side.</p>
+        <div id="comparePickers" class="compare-pickers"></div>
+        <div id="compareDetails" class="compare-details" aria-live="polite"></div>
+      </section>
+    </main>
+  </div>
+  <dialog id="modal" class="modal" aria-labelledby="modalTitle">
+    <div class="flex items-start justify-between gap-4 mb-4">
+      <h2 id="modalTitle" class="text-xl font-bold"></h2>
+      <form method="dialog"><button class="control">Close</button></form>
+    </div>
+    <div id="modalBody"></div>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/shared/script.js"></script>
+</body>
+</html>
