@@ -1452,7 +1452,7 @@ async function discoveryShelf(target, sort, status) {
     if (status) status.textContent = catalogSource[source] || "";
     const sampleNote = source === "sample" && sort !== "popular"
       ? [node("p", sort === "bestsellers" ? "Sample listings ordered by review count." : "Sample review counts.", "shelf-note")] : [];
-    target.replaceChildren(...sampleNote, ...(products.length ? products.slice(0, 3).map(product => productCard(product))
+    target.replaceChildren(...sampleNote, ...(products.length ? products.slice(0, 4).map(product => productCard(product))
       : [node("p", "No listings are currently available.")]));
   } catch (error) {
   const message = error.message === "Failed to fetch"

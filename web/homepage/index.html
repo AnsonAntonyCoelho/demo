@@ -7,11 +7,39 @@
   <title>Demo UI – Find the Right Device for You</title>
   <link rel="icon" type="image/png" href="/images/demo-ui-logo.png">
   <meta name="description" content="Understand specs, compare listed prices and make a smarter laptop choice." />
+  <script>
+    (() => {
+      const storageKey = "demo-ui-home-theme";
+      const root = document.documentElement;
+      try {
+        if (localStorage.getItem(storageKey) === "dark") root.dataset.theme = "dark";
+      } catch {
+        // The gradient remains the default when browser storage is unavailable.
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        const toggle = document.getElementById("themeToggle");
+        toggle.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+        toggle.hidden = false;
+        toggle.addEventListener("click", () => {
+          const theme = root.dataset.theme === "dark" ? "light" : "dark";
+          root.dataset.theme = theme;
+          toggle.setAttribute("aria-pressed", String(theme === "dark"));
+          try {
+            localStorage.setItem(storageKey, theme);
+          } catch {
+            // The current page still switches without browser storage.
+          }
+        });
+      });
+    })();
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/shared/style.css" />
   <link rel="stylesheet" href="/shared/tailwind.css" />
+  <link rel="stylesheet" href="./home.css" />
 </head>
 <body data-page="home">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -44,80 +72,93 @@
   </defs>
 </svg>
 
-<div class="page">
-  <header class="bar nav">
+<header class="store-header">
+  <div class="store-header-inner">
     <a class="logo" href="#top" aria-label="Demo UI home">
       <img class="logo-image" src="/images/demo-ui-logo.png" alt="" width="44" height="44">
       <span>Demo UI</span>
     </a>
-    <nav class="links" aria-label="Main">
-      <a class="active" href="#top">Home</a>
-      <a href="/compare/" id="compareButton">Compare <span id="compareCount"></span></a>
-      <a href="#about">About</a>
-    </nav>
+    <form class="search" id="searchForm" role="search">
+      <svg class="ic"><use href="#i-search"/></svg>
+      <input id="searchInput" type="search" placeholder="Search devices or brands" autocomplete="off" maxlength="120" aria-label="Search by device name or brand" />
+      <button type="submit" class="control search-submit" aria-label="Run search">Search</button>
+      <button type="button" class="icon-btn" id="cameraBtn" aria-label="Search by photo"><svg class="ic"><use href="#i-camera"/></svg></button>
+      <button type="button" class="icon-btn" id="uploadBtn" aria-label="Upload an image"><svg class="ic"><use href="#i-upload"/></svg></button>
+      <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+    </form>
     <div class="nav-actions">
-      <button class="icon-btn" id="navSearch" aria-label="Search"><svg class="ic"><use href="#i-search"/></svg></button>
-      <button class="icon-btn" id="savedButton" aria-label="Saved devices"><svg class="ic"><use href="#i-heart"/></svg></button>
-      <button type="button" class="login" id="historyButton">History</button>
-      <button class="login" id="loginButton">Profile</button>
+      <a class="login" href="/compare/" id="compareButton">Compare <span id="compareCount"></span></a>
+      <button class="login" id="savedButton" type="button">Saved</button>
+      <button class="login" id="historyButton" type="button">History</button>
+      <div class="profile-actions">
+        <button class="login" id="loginButton" type="button">Profile</button>
+        <button type="button" class="login theme-toggle" id="themeToggle" aria-pressed="false" hidden>Dark mode</button>
+      </div>
     </div>
-  </header>
+  </div>
+  <nav class="store-browse" aria-label="Browse devices">
+    <div class="store-browse-inner">
+      <div id="deviceCategories" class="device-categories" role="group" aria-label="Device type">
+        <button type="button" class="control" data-device-category="all">All devices</button>
+        <button type="button" class="control" data-device-category="laptops">Laptops</button>
+        <button type="button" class="control" data-device-category="phones">Phones</button>
+      </div>
+      <a href="#categories">Categories</a>
+      <a href="#brands">Brands</a>
+    </div>
+  </nav>
+</header>
 
+<div class="page">
   <main id="top" hidden>
     <section class="hero">
       <div class="hero-copy">
-        <p class="kicker">Shop smarter &bull; Pay fairer</p>
-        <h1>Find the Right <span class="grad">Device</span> for You</h1>
-        <p class="sub">Explore prices and understand specs.<br />Make a smarter choice.</p>
-        <form class="search" id="searchForm" role="search">
-          <svg class="ic"><use href="#i-search"/></svg>
-          <input id="searchInput" type="search" placeholder="Search by device name or brand…" autocomplete="off" maxlength="120" aria-label="Search by device name or brand" />
-          <button type="submit" class="control search-submit" aria-label="Run search">Search</button><span class="sep"></span>
-          <button type="button" class="icon-btn" id="cameraBtn" aria-label="Search by photo"><svg class="ic"><use href="#i-camera"/></svg></button>
-          <button type="button" class="icon-btn" id="uploadBtn" aria-label="Upload an image"><svg class="ic"><use href="#i-upload"/></svg></button>
-          <input id="fileInput" type="file" accept="image/jpeg,image/png,image/webp" hidden />
-        </form>
-        <div id="deviceCategories" class="device-categories" role="group" aria-label="Device category">
-          <button type="button" class="control" data-device-category="laptops">Laptops</button>
-          <button type="button" class="control" data-device-category="phones">Phones</button>
-          <button type="button" class="control" data-device-category="all">Show everything</button>
-        </div>
-        <div class="chips"><strong>Popular Searches:</strong>
+        <h1>Find the right laptop or phone</h1>
+        <p class="sub">Compare specs and check listed prices before you buy.</p>
+        <div class="chips"><strong>Popular searches</strong>
           <button class="chip" data-q="Gaming Laptop">Gaming Laptop</button>
-          <button class="chip" data-q="Thin & Light">Thin &amp; Light</button>
+          <button class="chip" data-q="Thin & Light">Thin Light</button>
           <button class="chip" data-q="Best Value">Best Value</button>
           <button class="chip" data-q="RTX 4060">RTX 4060</button>
         </div>
       </div>
       <div class="hero-art">
-        <svg class="big-laptop" viewBox="0 0 200 120"><use href="#laptop"/></svg>
-        <span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
-        <p class="tag">Smarter<br />choices.<br />Better tech.</p>
+        <svg class="big-laptop" viewBox="0 0 200 120" aria-hidden="true"><use href="#laptop"/></svg>
       </div>
     </section>
 
-    <section class="bar brands" aria-labelledby="brandHeading">
-      <h2 id="brandHeading">Search by Brand</h2>
+    <section class="panel" id="categories">
+      <h2>Explore by category</h2>
+      <div class="cats">
+        <button data-cat="all"><svg class="ic xl"><use href="#i-laptop"/></svg><strong>All laptops</strong><small>All brands</small></button>
+        <button data-cat="gaming"><svg class="ic xl"><use href="#i-pad"/></svg><strong>Gaming laptops</strong><small>High performance</small></button>
+        <button data-cat="thin"><svg class="ic xl"><use href="#i-feather"/></svg><strong>Thin &amp; Light</strong><small>Portable</small></button>
+        <button data-cat="business"><svg class="ic xl"><use href="#i-case"/></svg><strong>Business laptops</strong><small>Work ready</small></button>
+      </div>
+    </section>
+    <section class="panel brands" id="brands" aria-labelledby="brandHeading">
+      <div class="panel-head">
+        <h2 id="brandHeading">Browse by brand</h2>
+      </div>
       <div class="brand-row">
-  <a href="/brandpage/?brand=ROG"><img src="/images/rog.jpg" alt="" /><span></span></a>
-  <a href="/brandpage/?brand=Dell"><img src="/images/dell.jpg" alt="" /><span></span></a>
-  <a href="/brandpage/?brand=HP"><img src="/images/hp.jpg" alt="" /><span></span></a>
-  <a href="/brandpage/?brand=Lenovo"><img src="/images/lenovo.jpg" alt="" /><span></span></a>
-  <a href="/brandpage/?brand=ASUS"><img src="/images/asus.jpg" alt="" /><span></span></a>
-  <a href="/brandpage/?brand=Apple"><img src="/images/apple.webp" alt="Apple" /><span></span></a>
-  <a href="/brandpage/?brand=MSI"><img src="/images/msi.png" alt="MSI" /><span></span></a>
-</div>
-      <button class="viewall" data-reset>View All <svg class="ic"><use href="#i-arrow"/></svg></button>
+        <a href="/brandpage/?brand=ROG"><img src="/images/rog.jpg" alt="ROG" width="48" height="48" /></a>
+        <a href="/brandpage/?brand=Dell"><img src="/images/dell.jpg" alt="Dell" width="48" height="48" /></a>
+        <a href="/brandpage/?brand=HP"><img src="/images/hp.jpg" alt="HP" width="48" height="48" /></a>
+        <a href="/brandpage/?brand=Lenovo"><img src="/images/lenovo.jpg" alt="Lenovo" width="48" height="48" /></a>
+        <a href="/brandpage/?brand=ASUS"><img src="/images/asus.jpg" alt="ASUS" width="48" height="48" /></a>
+        <a href="/brandpage/?brand=Apple"><img src="/images/apple.webp" alt="Apple" width="48" height="48" /></a>
+        <a href="/brandpage/?brand=MSI"><img src="/images/msi.png" alt="MSI" width="48" height="48" /></a>
+      </div>
     </section>
 
     <div class="discovery">
       <section class="panel" id="popular">
-        <div class="panel-head"><h2>Recommended listings</h2><button class="viewall dark" data-reset>View All <svg class="ic"><use href="#i-arrow"/></svg></button></div>
+        <div class="panel-head"><h2>Recommended listings</h2><button class="viewall dark" data-reset>View all</button></div>
         <div class="release-filters" role="group" aria-label="Filter releases">
-          <button type="button" class="control" data-sort="deals">Best Deals</button>
-          <button type="button" class="control" data-sort="today">Today's Deals</button>
-          <button type="button" class="control" data-sort="bestsellers">Best Sellers</button>
-          <button type="button" class="control" data-sort="reviews">Most Reviewed</button>
+          <button type="button" class="control" data-sort="deals">Best deals</button>
+          <button type="button" class="control" data-sort="today">Today’s deals</button>
+          <button type="button" class="control" data-sort="bestsellers">Best sellers</button>
+          <button type="button" class="control" data-sort="reviews">Most reviewed</button>
           <button type="button" class="control" data-sort="newest">Newest</button>
         </div>
         <div id="recent" class="flex flex-wrap gap-2 my-2" hidden></div>
@@ -125,24 +166,12 @@
         <div class="cards" id="cards"></div>
       </section>
       <section class="panel">
-        <div class="panel-head"><h2>Best Sellers</h2><a class="viewall dark" href="/homepage/devices.html?category=laptops&amp;sort=bestsellers">View all</a></div>
+        <div class="panel-head"><h2>Best sellers</h2><a class="viewall dark" href="/homepage/devices.html?category=laptops&amp;sort=bestsellers">View all</a></div>
         <div id="bestSellers" class="cards"></div>
       </section>
       <section class="panel">
-        <div class="panel-head"><h2>Most Reviewed</h2><a class="viewall dark" href="/homepage/devices.html?category=laptops&amp;sort=reviews">View all</a></div>
+        <div class="panel-head"><h2>Most reviewed</h2><a class="viewall dark" href="/homepage/devices.html?category=laptops&amp;sort=reviews">View all</a></div>
         <div id="mostReviewed" class="cards"></div>
-      </section>
-    </div>
-
-    <div>
-      <section class="panel" id="categories">
-        <h2>Explore by Category</h2>
-        <div class="cats">
-          <button data-cat="all"><svg class="ic xl"><use href="#i-laptop"/></svg><strong>Laptops</strong><small>(All Brands)</small></button>
-          <button data-cat="gaming"><svg class="ic xl"><use href="#i-pad"/></svg><strong>Gaming Laptops</strong><small>(High Performance)</small></button>
-          <button data-cat="thin"><svg class="ic xl"><use href="#i-feather"/></svg><strong>Thin &amp; Light</strong><small>(Portable)</small></button>
-          <button data-cat="business"><svg class="ic xl"><use href="#i-case"/></svg><strong>Business Laptops</strong><small>(Work Ready)</small></button>
-        </div>
       </section>
     </div>
   </main>
